@@ -10,4 +10,4 @@ make more led effects
 - induce feedback loops, chaos cct etc
 - superposition code behaviour thru mixing matrix
 - 3d tetris
-- use 5 https://github.com/SteveJustin1963/tec-EYE set into a cube, then feed this into the outer 5 8x8x8 laters of the cube.  
+- use 5 https://github.com/SteveJustin1963/tec-EYE set into a cube, then feed this into the outer 5 layers of the 8x8x8 cube, etc

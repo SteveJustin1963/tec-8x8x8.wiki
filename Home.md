@@ -1,5 +1,5 @@
  
-## code ideas to rotate an object
+## code ideas to rotate an object on a 2d screen
 points that need correction or clarification.
 
 Z Value Check
@@ -215,6 +215,42 @@ DISPLAY_ROUTINE:
 In this example, ConvertToString would be a routine that converts a numeric value into a string of characters, and Print would output a string of characters to the console.
 
 Please remember to adapt these suggestions to fit your exact system and requirements, and be aware that you might need to adjust the details depending on the exact capabilities and instruction set of your microprocessor.
+
+
+## out put to an array of 8x8x8 leds, what z80 code changes are suggested ?
+
+If you're using a 3D 8x8x8 LED cube to display your output, each LED corresponds to a set of X, Y, Z coordinates in a 3-dimensional space, where each coordinate ranges from 0 to 7.
+
+Your assembly program's job will then be to calculate which LED needs to be lit up after the transformations have been performed.
+
+It's important to note that the Z coordinate also has significance in a 3D LED cube, unlike a 2D screen where only X and Y matter. Therefore, your program will also need to calculate the final Z coordinate after transformations.
+
+Also, depending on the hardware design of your LED cube, there will be a specific way to address each LED, and it may not be as simple as just outputting the X, Y, Z coordinates. You may need to convert these coordinates into the specific address or signal that corresponds to the desired LED in the cube.
+
+Here is a general example of how you might want to modify your assembly program. I will assume a hypothetical output routine OUTPUT_TO_LED that takes an (X, Y, Z) coordinate and lights up the corresponding LED in the cube.
+
+```
+; (Calculate transformations here...)
+
+; Prepare for output to LED cube
+LD A, E ; Load X coordinate into A
+OUT (X_PORT), A ; Output X coordinate to X_PORT
+LD A, D ; Load Y coordinate into A
+OUT (Y_PORT), A ; Output Y coordinate to Y_PORT
+LD A, C ; Load Z coordinate into A
+OUT (Z_PORT), A ; Output Z coordinate to Z_PORT
+
+; Output to LED cube
+CALL OUTPUT_TO_LED
+
+HALT ; Halt the program
+```
+
+In this example, X_PORT, Y_PORT and Z_PORT would be the I/O port addresses for outputting the X, Y, and Z coordinates, respectively, to your LED cube. OUTPUT_TO_LED would be a routine that lights up the LED at the given (X, Y, Z) coordinate.
+
+This is a very general example and your actual implementation will depend heavily on the specifics of your hardware design and your exact requirements. You might also need to implement additional logic for clearing previously lit LEDs, handling out-of-bounds coordinates, etc.
+
+
 
 
 
